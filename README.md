@@ -335,3 +335,5 @@ The project is intended as an independent citizen-assistance platform and is not
 Eligibility guidance does not constitute official approval. Citizens should verify requirements and submit applications through the relevant official government authorities and portals.
 
 A project license should be selected and added before public distribution.
+#   J a n S a h a y a k - A I  
+ 
