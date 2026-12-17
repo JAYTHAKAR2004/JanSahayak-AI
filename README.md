@@ -1,4 +1,4 @@
-# JanSahayak AI 🇮🇳
+# JanSahayak AI 
 
 > **A multilingual, AI-powered Government Scheme Discovery and Citizen Assistance Platform for India.**
 
