@@ -1,4 +1,4 @@
-# JanSahayak AI 
+# JanSahayak AI 🇮🇳
 
 > **A multilingual, AI-powered Government Scheme Discovery and Citizen Assistance Platform for India.**
 
@@ -10,13 +10,13 @@ JanSahayak AI helps citizens discover relevant government schemes, understand el
 
 ## 1. Project Vision
 
-Government scheme information is distributed across numerous central and state portals, notifications, guidelines, and PDF documents. Citizens often struggle to identify relevant schemes, interpret eligibility criteria, understand required documents, and navigate application procedures—especially when information is difficult to understand or not available in their preferred language.
+Government scheme information is distributed across numerous central and state portals, notifications, guidelines, and PDF documents. Citizens often struggle to identify relevant schemes, interpret eligibility criteria, understand required documents, and navigate application procedures—especially when information is difficult to understand or unavailable in their preferred language.
 
 JanSahayak AI aims to make this information more accessible through a trustworthy AI interface backed by verified, structured government information.
 
-**Core principle:** Verified structured government scheme records are the source of truth. AI makes that information understandable; it does not invent scheme facts or make official approval decisions.
+**Core principle:** Verified, structured government scheme records are the source of truth. AI makes that information understandable; it does not invent scheme facts or make official approval decisions.
 
-## 2. Key Problems We Address
+## 2. Problems We Address
 
 - Difficulty discovering schemes relevant to a citizen's circumstances.
 - Eligibility information scattered across government sources.
@@ -28,52 +28,77 @@ JanSahayak AI aims to make this information more accessible through a trustworth
 ## 3. Core Features
 
 ### 3.1 Intelligent Scheme Discovery
+
 Citizens describe their circumstances in natural language. The platform identifies potentially relevant schemes, explains why they may match, and provides official references.
 
 ### 3.2 Deterministic Eligibility Assessment
-A dedicated rule engine evaluates confirmed user facts against verified scheme rules. Outcomes include:
-- `ELIGIBLE` — meets the published criteria.
-- `NOT_ELIGIBLE` — at least one mandatory condition fails.
-- `NEEDS_MORE_INFORMATION` — required facts are unknown.
-- `REQUIRES_MANUAL_VERIFICATION` — a condition requires human or official verification.
+
+A dedicated rule engine evaluates confirmed user facts against verified scheme rules.
+
+Possible outcomes:
+
+- `ELIGIBLE` — Meets the published criteria.
+- `NOT_ELIGIBLE` — At least one mandatory condition fails.
+- `NEEDS_MORE_INFORMATION` — Required facts are unknown.
+- `REQUIRES_MANUAL_VERIFICATION` — A condition requires human or official verification.
 
 An eligibility result is guidance, **not government approval**.
 
 ### 3.3 Multilingual AI Assistant
+
 Conversational support for:
+
 - English
 - Hindi
 - Gujarati
-- Common code-mixed queries such as Hinglish and Gujarati-English
+- Code-mixed queries, including Hinglish and Gujarati-English.
 
 ### 3.4 Document Assistant
+
 Personalized checklists based on verified scheme document requirements, including mandatory/optional status and source references.
 
 ### 3.5 Application Guidance
-Curated, step-by-step instructions with official application links. The MVP does not submit applications on behalf of citizens.
+
+Curated, step-by-step instructions with official application links.
+
+The MVP does not submit applications on behalf of citizens.
 
 ### 3.6 Explainable, Evidence-Grounded Answers
+
 Answers should include traceable citations, source metadata, verification dates, and clear uncertainty handling. Unsupported answers should trigger clarification or abstention.
 
 ### 3.7 Knowledge Curation and Administration
+
 A maker-checker workflow allows candidate scheme information to be extracted, reviewed, verified, versioned, and published before it is exposed to citizens.
 
 ---
 
 ## 4. Approved System Architecture — v2.0
 
-**Architecture status:** Approved baseline  
+**Architecture status:** Approved baseline
+
 **Architecture pattern:** Modular monolith with independent online and offline execution paths.
 
-### Online path
+### 4.1 Online Execution Path
+
 1. Next.js citizen application.
-2. FastAPI application/API layer.
+2. FastAPI application and API layer.
 3. Deterministic conversation orchestrator.
-4. Independent domain services: Scheme Catalog, Eligibility, Discovery & Ranking, and Guidance.
-5. AI services: language detection, intent classification, Hybrid RAG, LLM provider, and evidence validation.
+4. Independent domain services:
+   - Scheme Catalog
+   - Eligibility Engine
+   - Discovery and Ranking
+   - Document and Application Guidance
+5. AI services:
+   - Language Detection
+   - Intent Classification
+   - Hybrid RAG
+   - LLM Provider
+   - Evidence Validation
 6. PostgreSQL and derived retrieval indexes.
 
-### Offline path
+### 4.2 Offline Knowledge Pipeline
+
 1. Allowlisted official government source registry.
 2. Document collection and PDF/HTML extraction.
 3. OCR fallback and extraction quality checks.
@@ -84,33 +109,31 @@ A maker-checker workflow allows candidate scheme information to be extracted, re
 
 Only verified, published information may enter citizen-facing production indexes.
 
-### Architecture Diagram
+### 4.3 Architecture Diagram
 
-The full architecture infographic is stored at:
+The complete system architecture is available below.
 
-`docs/architecture/assets/jansahayak-system-architecture.png`
-
-![System architecture](docs/architecture/assets/jansahayak-system-architecture.png)
+![JanSahayak AI Architecture v2.0](docs/architecture/assets/jansahayak-system-architecture.png)
 
 ---
 
 ## 5. Technology Stack
 
-| Component | Selected technology / approach |
+| Component | Selected Technology / Approach |
 |---|---|
 | Frontend | Next.js, TypeScript, Tailwind CSS |
 | Backend | Python, FastAPI |
 | Validation | Pydantic |
-| ORM and migrations | SQLAlchemy 2, Alembic |
-| LLM | Google Gemini behind a provider abstraction |
+| ORM and Migrations | SQLAlchemy 2, Alembic |
+| LLM | Google Gemini via provider abstraction |
 | Orchestration | Custom deterministic Python workflow |
-| Primary database | PostgreSQL |
-| Vector search | pgvector |
-| Keyword retrieval | In-process BM25 with multilingual tokenization |
-| Retrieval fusion | Reciprocal Rank Fusion (RRF) |
+| Primary Database | PostgreSQL |
+| Vector Search | pgvector |
+| Keyword Retrieval | In-process BM25 with multilingual tokenization |
+| Retrieval Fusion | Reciprocal Rank Fusion (RRF) |
 | Reranking | Optional multilingual Cross-Encoder |
-| Cache / rate limiting | Redis |
-| Document storage | Storage abstraction; local storage initially |
+| Cache and Rate Limiting | Redis |
+| Document Storage | Storage abstraction; local storage initially |
 | Authentication | JWT, Argon2id, secure cookie handling |
 | Testing | Pytest, Hypothesis, Playwright |
 | Deployment | Docker Compose |
@@ -119,9 +142,13 @@ The full architecture infographic is stored at:
 
 Embedding models, reranker models, OCR tooling, and model configurations will be selected through evaluation rather than assumed in advance.
 
-## 6. Hybrid RAG Design
+---
 
-JanSahayak AI uses **scheme-centric, two-stage Hybrid RAG**:
+## 6. Hybrid RAG Architecture
+
+JanSahayak AI uses **scheme-centric, two-stage Hybrid Retrieval-Augmented Generation (RAG)**.
+
+### Retrieval Workflow
 
 1. Detect language and script.
 2. Resolve conversational references and normalize query terms.
@@ -129,18 +156,22 @@ JanSahayak AI uses **scheme-centric, two-stage Hybrid RAG**:
 4. Retrieve passages within candidate schemes.
 5. Run semantic search using pgvector.
 6. Run keyword search using BM25.
-7. Fuse ranked lists using RRF.
-8. Optionally rerank the top candidates with a Cross-Encoder.
+7. Fuse ranked lists using Reciprocal Rank Fusion (RRF).
+8. Optionally rerank the top candidates using a Cross-Encoder.
 9. Construct context from verified source passages.
 10. Generate a response through the Gemini provider adapter.
 11. Validate citations and claim support.
 12. Answer, ask a clarification question, or abstain.
 
-Original source passages remain the evidence for citations. Translations must not replace authoritative source text. Important translated scheme fields should use human-reviewed translations.
+**Evidence principle:** Original source passages remain the evidence for citations. Translations must not replace authoritative source text. Important translated scheme fields should use human-reviewed translations.
 
-## 7. Eligibility Engine
+---
+
+## 7. Deterministic Eligibility Engine
 
 The eligibility engine is independent of the LLM and AI modules.
+
+Key design principles:
 
 - Rule definitions are typed JSON trees stored in PostgreSQL JSONB.
 - Pydantic discriminated unions validate rule structures.
@@ -153,9 +184,11 @@ The eligibility engine is independent of the LLM and AI modules.
 
 Profile information extracted from natural language must be validated and confirmed by the user before it is used for eligibility evaluation.
 
+---
+
 ## 8. Government Knowledge Management
 
-Initial source candidates include:
+Initial official source candidates include:
 
 - [myScheme](https://www.myscheme.gov.in/)
 - [Digital Gujarat](https://www.digitalgujarat.gov.in/)
@@ -163,9 +196,14 @@ Initial source candidates include:
 - [data.gov.in](https://www.data.gov.in/)
 - [Press Information Bureau](https://pib.gov.in/)
 
-Sources must be allowlisted and reviewed for authority and terms of use. Government notifications and resolutions, official guidelines, and originating department portals take precedence over aggregators when resolving source conflicts.
+Sources must be allowlisted and reviewed for authority and terms of use.
+
+Government notifications and resolutions, official guidelines, and originating department portals take precedence over aggregators when resolving source conflicts.
+
+### Published Scheme Record
 
 Each published scheme record should capture:
+
 - Scheme name and identifier.
 - Department and jurisdiction.
 - Applicable geography.
@@ -177,13 +215,18 @@ Each published scheme record should capture:
 - Last verified date.
 - Version and content hash.
 
-The initial target is **10–15 fully verified schemes**. Expand toward 30–50 only after the complete collection-to-publishing workflow is validated.
+**Initial target:** 10–15 fully verified schemes.
 
-## 9. Data Architecture
+Expansion toward 30–50 schemes will happen only after the complete collection-to-publishing workflow is validated.
 
-PostgreSQL is the source of truth. Vector and keyword indexes are derived and rebuildable.
+---
+
+## 9. Database Architecture
+
+PostgreSQL is the primary source of truth. Vector and keyword indexes are derived and rebuildable.
 
 Logical data domains include:
+
 - Identity, profiles, guest sessions, and consent.
 - Scheme catalog, categories, translations, relationships, and lifecycle.
 - Fact catalog, rule sets, assessments, and evaluation traces.
@@ -192,7 +235,16 @@ Logical data domains include:
 - Required documents and application guides.
 - Audit logs and evaluation runs/results.
 
-Index updates should use a validated blue-green process: build a new index version, test it against the benchmark, then activate it through an index-version pointer.
+### Index Management
+
+Index updates should use a validated blue-green process:
+
+1. Build a new index version.
+2. Validate it against the benchmark.
+3. Activate it through an index-version pointer.
+4. Retain the previous version for rollback.
+
+---
 
 ## 10. Security, Privacy, and Responsible AI
 
@@ -208,60 +260,149 @@ Index updates should use a validated blue-green process: build a new index versi
 - Provide consent, retention, export, and deletion controls.
 - Review applicable Indian data-protection obligations before deployment.
 
+---
+
 ## 11. Evaluation Strategy
 
-Evaluation is a first-class module. Planned measures include:
+Evaluation is a first-class module.
 
-**Retrieval**
-- Recall@K, Precision@K, MRR, NDCG@K, Scheme Hit@K.
+### 11.1 Retrieval Evaluation
 
-**Generation**
-- Faithfulness, answer relevance, citation precision/recall, unsupported-claim rate, abstention precision/recall.
+- Recall@K
+- Precision@K
+- MRR
+- NDCG@K
+- Scheme Hit@K
 
-**Multilingual**
-- Separate English, Hindi, Gujarati, Hinglish, and Romanized Gujarati evaluation slices.
+### 11.2 Generation Evaluation
 
-**Eligibility**
-- Boundary-value tests, three-valued truth tables, property-based tests, metamorphic tests, golden rule cases, and determinism checks.
+- Faithfulness
+- Answer relevance
+- Citation precision and recall
+- Unsupported-claim rate
+- Abstention precision and recall
 
-**System**
-- End-to-end and P95 latency, error rate, token usage, cost per query, and cache hit rate.
+### 11.3 Multilingual Evaluation
 
-Retrieval baselines will compare no retrieval, BM25-only, vector-only, naive hybrid, hybrid with RRF, reranking, and query rewriting. A held-out test set must remain separate from development data.
+Separate evaluation datasets for:
 
-## 12. MVP Scope and Roadmap
+- English
+- Hindi
+- Gujarati
+- Hinglish
+- Romanized Gujarati
 
-### Phase 1 — Engineering Foundation
-Repository, modular backend, frontend foundation, PostgreSQL/pgvector, migrations, Docker, CI.
+### 11.4 Eligibility Evaluation
 
-### Phase 2 — Knowledge Foundation
-Official source registry, document extraction, OCR fallback, scheme records, curation and publishing workflow.
+- Boundary-value tests
+- Three-valued truth tables
+- Property-based tests
+- Metamorphic tests
+- Golden rule cases
+- Determinism checks
 
-### Phase 3 — Eligibility Engine
-Fact catalog, typed rules, three-valued evaluation, versioning, golden tests, audit trace.
+### 11.5 System Evaluation
 
-### Phase 4 — Retrieval
-Chunking, multilingual embeddings, pgvector, BM25, scheme-level retrieval, RRF, optional reranker.
+- End-to-end and P95 latency
+- Error rate
+- Token usage
+- Cost per query
+- Cache hit rate
 
-### Phase 5 — AI Orchestration
-Language detection, intent classification, profile extraction and confirmation, Gemini adapter, grounded generation, citation validation, abstention.
+Retrieval baselines will compare:
 
-### Phase 6 — Citizen Application
-Dashboard, scheme explorer, AI assistant, eligibility checker, document assistant, application guidance, guest mode, feedback.
+1. No retrieval
+2. BM25-only
+3. Vector-only
+4. Naive hybrid
+5. Hybrid with RRF
+6. Hybrid with reranking
+7. Hybrid with query rewriting
 
-### Phase 7 — Evaluation and Security
-Retrieval and multilingual benchmarks, eligibility tests, citation checks, prompt-injection tests, privacy and performance testing.
-
-### Phase 8 — Deployment
-Production configuration, Docker deployment, monitoring, CI/CD, documentation, and demonstration.
+A held-out test set must remain separate from development data.
 
 ---
 
-## 13. Architecture Decision Records
+## 12. MVP Scope and Development Roadmap
 
-The approved baseline records these decisions:
+### Phase 1 — Engineering Foundation
 
-1. Modular monolith with online and offline paths.
+- Repository and Git workflow.
+- Modular backend architecture.
+- Frontend foundation.
+- PostgreSQL and pgvector.
+- Database migrations.
+- Docker and CI.
+
+### Phase 2 — Knowledge Foundation
+
+- Official source registry.
+- Document extraction.
+- OCR fallback.
+- Structured scheme records.
+- Curation and publishing workflow.
+
+### Phase 3 — Eligibility Engine
+
+- Fact catalog.
+- Typed eligibility rules.
+- Three-valued evaluation.
+- Rule versioning.
+- Golden tests and audit traces.
+
+### Phase 4 — Retrieval System
+
+- Document chunking.
+- Multilingual embeddings.
+- pgvector integration.
+- BM25 retrieval.
+- Scheme-level retrieval.
+- RRF and optional reranking.
+
+### Phase 5 — AI Orchestration
+
+- Language detection.
+- Intent classification.
+- Profile extraction and confirmation.
+- Gemini provider adapter.
+- Grounded generation.
+- Citation validation and abstention.
+
+### Phase 6 — Citizen Application
+
+- Citizen dashboard.
+- Scheme explorer.
+- AI assistant.
+- Eligibility checker.
+- Document assistant.
+- Application guidance.
+- Guest mode and feedback.
+
+### Phase 7 — Evaluation and Security
+
+- Retrieval benchmarks.
+- Multilingual benchmarks.
+- Eligibility tests.
+- Citation checks.
+- Prompt-injection tests.
+- Privacy and performance testing.
+
+### Phase 8 — Deployment
+
+- Production configuration.
+- Docker deployment.
+- Monitoring.
+- CI/CD.
+- Documentation.
+- Demonstration and release.
+
+---
+
+## 13. Architecture Decision Records (ADRs)
+
+The approved architecture baseline includes the following decisions:
+
+1. Modular monolith with online and offline execution paths.
 2. PostgreSQL as the primary source of truth.
 3. pgvector for vector retrieval.
 4. In-process BM25 for initial keyword retrieval.
@@ -278,13 +419,16 @@ The approved baseline records these decisions:
 15. Defer Celery and MinIO for the MVP.
 16. Graceful degradation when optional services fail.
 
-Detailed ADR records and status changes should be maintained in `docs/adr/`.
+Detailed ADR records and status changes will be maintained in `docs/adr/`.
+
+---
 
 ## 14. Current Project Status
 
 **Current stage:** Architecture and design completed; implementation not started.
 
-Approved:
+### Approved
+
 - System Architecture v2.0.
 - Technology direction.
 - Online/offline architecture.
@@ -295,7 +439,8 @@ Approved:
 - Initial scheme scope.
 - Architecture decision baseline.
 
-Still to be specified in detail:
+### Pending Detailed Design
+
 - Physical database schema.
 - Exact API request/response contracts.
 - Embedding and reranker model selection.
@@ -330,10 +475,12 @@ JanSahayak AI aims to demonstrate practical engineering capabilities in:
 
 ## 16. License and Disclaimer
 
-The project is intended as an independent citizen-assistance platform and is not an official government application or government endorsement.
+JanSahayak AI is an independent citizen-assistance platform. It is not an official government application and does not imply government endorsement.
 
 Eligibility guidance does not constitute official approval. Citizens should verify requirements and submit applications through the relevant official government authorities and portals.
 
 A project license should be selected and added before public distribution.
-#   J a n S a h a y a k - A I  
- 
+
+---
+
+**JanSahayak AI — Making Government Schemes More Accessible, Understandable, and Discoverable.**
