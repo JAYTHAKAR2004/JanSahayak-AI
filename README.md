@@ -1,4 +1,4 @@
-# JanSahayak AI 🇮🇳
+﻿# JanSahayak AI ðŸ‡®ðŸ‡³
 
 > **A multilingual, AI-powered Government Scheme Discovery and Citizen Assistance Platform for India.**
 
@@ -10,7 +10,7 @@ JanSahayak AI helps citizens discover relevant government schemes, understand el
 
 ## 1. Project Vision
 
-Government scheme information is distributed across numerous central and state portals, notifications, guidelines, and PDF documents. Citizens often struggle to identify relevant schemes, interpret eligibility criteria, understand required documents, and navigate application procedures—especially when information is difficult to understand or not available in their preferred language.
+Government scheme information is distributed across numerous central and state portals, notifications, guidelines, and PDF documents. Citizens often struggle to identify relevant schemes, interpret eligibility criteria, understand required documents, and navigate application proceduresâ€”especially when information is difficult to understand or not available in their preferred language.
 
 JanSahayak AI aims to make this information more accessible through a trustworthy AI interface backed by verified, structured government information.
 
@@ -32,10 +32,10 @@ Citizens describe their circumstances in natural language. The platform identifi
 
 ### 3.2 Deterministic Eligibility Assessment
 A dedicated rule engine evaluates confirmed user facts against verified scheme rules. Outcomes include:
-- `ELIGIBLE` — meets the published criteria.
-- `NOT_ELIGIBLE` — at least one mandatory condition fails.
-- `NEEDS_MORE_INFORMATION` — required facts are unknown.
-- `REQUIRES_MANUAL_VERIFICATION` — a condition requires human or official verification.
+- `ELIGIBLE` â€” meets the published criteria.
+- `NOT_ELIGIBLE` â€” at least one mandatory condition fails.
+- `NEEDS_MORE_INFORMATION` â€” required facts are unknown.
+- `REQUIRES_MANUAL_VERIFICATION` â€” a condition requires human or official verification.
 
 An eligibility result is guidance, **not government approval**.
 
@@ -60,7 +60,7 @@ A maker-checker workflow allows candidate scheme information to be extracted, re
 
 ---
 
-## 4. Approved System Architecture — v2.0
+## 4. Approved System Architecture â€” v2.0
 
 **Architecture status:** Approved baseline  
 **Architecture pattern:** Modular monolith with independent online and offline execution paths.
@@ -177,7 +177,7 @@ Each published scheme record should capture:
 - Last verified date.
 - Version and content hash.
 
-The initial target is **10–15 fully verified schemes**. Expand toward 30–50 only after the complete collection-to-publishing workflow is validated.
+The initial target is **10â€“15 fully verified schemes**. Expand toward 30â€“50 only after the complete collection-to-publishing workflow is validated.
 
 ## 9. Data Architecture
 
@@ -231,28 +231,28 @@ Retrieval baselines will compare no retrieval, BM25-only, vector-only, naive hyb
 
 ## 12. MVP Scope and Roadmap
 
-### Phase 1 — Engineering Foundation
+### Phase 1 â€” Engineering Foundation
 Repository, modular backend, frontend foundation, PostgreSQL/pgvector, migrations, Docker, CI.
 
-### Phase 2 — Knowledge Foundation
+### Phase 2 â€” Knowledge Foundation
 Official source registry, document extraction, OCR fallback, scheme records, curation and publishing workflow.
 
-### Phase 3 — Eligibility Engine
+### Phase 3 â€” Eligibility Engine
 Fact catalog, typed rules, three-valued evaluation, versioning, golden tests, audit trace.
 
-### Phase 4 — Retrieval
+### Phase 4 â€” Retrieval
 Chunking, multilingual embeddings, pgvector, BM25, scheme-level retrieval, RRF, optional reranker.
 
-### Phase 5 — AI Orchestration
+### Phase 5 â€” AI Orchestration
 Language detection, intent classification, profile extraction and confirmation, Gemini adapter, grounded generation, citation validation, abstention.
 
-### Phase 6 — Citizen Application
+### Phase 6 â€” Citizen Application
 Dashboard, scheme explorer, AI assistant, eligibility checker, document assistant, application guidance, guest mode, feedback.
 
-### Phase 7 — Evaluation and Security
+### Phase 7 â€” Evaluation and Security
 Retrieval and multilingual benchmarks, eligibility tests, citation checks, prompt-injection tests, privacy and performance testing.
 
-### Phase 8 — Deployment
+### Phase 8 â€” Deployment
 Production configuration, Docker deployment, monitoring, CI/CD, documentation, and demonstration.
 
 ---
